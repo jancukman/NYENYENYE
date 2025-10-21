@@ -1,0 +1,104 @@
+<!DOCTYPE html>
+<html lang="en">
+
+  <head>
+    <meta charset="UTF-8">
+    <title>Birthday Final</title>
+    <link rel="stylesheet" href="./style.css">
+
+  </head>
+    
+  <body>
+  <!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Birthday</title>
+  <link rel="stylesheet" href="./style.css">
+</head>
+
+<body>
+  <div class="birthday-cake">
+    <h1 class="birthday-text1">HAPPY BIRTHDAY HANIFA OCTORA!</h1>
+    <h1 class="birthday-text2">THANK YOU FOR ALWAYS BEING RESILIENT!</h1>
+    <h1 class="birthday-text3">THROUGH EVERYTHING THAT HAS HAPPENED</h1>
+    <h1 class="birthday-text4">IN YOUR LIFE! SO FAR</h1>
+    <h1 class="birthday-text5">TIUP!</h1>
+    <div class="holder"></div>
+    <div class="shadow"></div>
+    <div class="cake">
+      <div class="chocolate"></div>
+    </div>
+    <div class="candle"></div>
+    <div class="flame"></div>
+  </div>
+
+  <!-- Tombol Play Music -->
+  <button id="playBtn" class="play-btn">PLAY SOUND HOREG</button>
+
+  <!-- Player YouTube -->
+  <div id="player" style="display:none;"></div>
+
+  <script src="https://www.youtube.com/iframe_api"></script>
+  <script>
+    let player;
+    function onYouTubeIframeAPIReady() {
+      player = new YT.Player('player', {
+        height: '0',
+        width: '0',
+        videoId: 'amEjNOW_32I',
+        playerVars: {
+          autoplay: 0,
+          controls: 0,
+          modestbranding: 1,
+          loop: 1,
+          playlist: 'amEjNOW_32I'
+        }
+      });
+    }
+
+    document.getElementById("playBtn").addEventListener("click", () => {
+      player.playVideo();
+      document.getElementById("playBtn").style.display = "none";
+    });
+
+    // Deteksi tiupan
+    let flame = document.querySelector(".flame");
+    let isBlownOut = false;
+
+    navigator.mediaDevices.getUserMedia({ audio: true })
+      .then(function(stream) {
+        const audioContext = new AudioContext();
+        const analyser = audioContext.createAnalyser();
+        const source = audioContext.createMediaStreamSource(stream);
+        const dataArray = new Uint8Array(analyser.frequencyBinCount);
+
+        source.connect(analyser);
+
+        function detectBlow() {
+          analyser.getByteFrequencyData(dataArray);
+          let volume = dataArray.reduce((a, b) => a + b) / dataArray.length;
+
+          if (volume > 40 && !isBlownOut) {
+            isBlownOut = true;
+            flame.style.transition = "opacity 1s ease, transform 1s ease";
+            flame.style.transform = "scale(0)";
+            flame.style.opacity = "0";
+          }
+
+          requestAnimationFrame(detectBlow);
+        }
+
+        detectBlow();
+      })
+      .catch(function(err) {
+        console.log("Microphone not accessible:", err);
+      });
+  </script>
+</body>
+</html>
+    
+  </body>
+  
+</html>
